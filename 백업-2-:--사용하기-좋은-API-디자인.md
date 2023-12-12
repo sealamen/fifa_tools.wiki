@@ -1,20 +1,14 @@
 <html>
 <body>
-<!--StartFragment--><h2 id="%EB%AA%A9%EC%B0%A8" data-pm-slice="0 0 []">목차</h2><ol><li><p>직관적인 API 디자인하기</p></li><li><p>예측 가능한 API 디자인하기</p></li><li><p>간결하고 체계적인 API 디자인하기</p></li></ol><p></p><h1 id="1.-%EC%A7%81%EA%B4%80%EC%A0%81%EC%9D%B8-API-%EB%94%94%EC%9E%90%EC%9D%B8%ED%95%98%EA%B8%B0">1. 직관적인 API 디자인하기</h1><p>1-1 직관적인 표현</p><p></p><p><strong>명확한 이름 정하기</strong></p><p>- 약어 피하기</p><p>- 내부 코딩 규칙 노출 피하기</p><p>- 두, 세 단어로 조합하기</p><p>- 예시</p><p>- 금융회사 계좌의 초과 인출 제한 기능을 표현하는 변수 : bkAccOverProtFtActBln</p><p>- 1. 약어 피하기 : bankAccountOverdraftProtectionFeatureActiveBln</p><p>- 2. 내부 코딩 규칙 노출 피하기 : 접미사 제거 bankAccountOverdraftProtectionFeatureActive</p><p>- 3. 2~3 단어로 요약</p><p>- 타입은 사용자가 알고있으므로, 제거 : bankAccountOverdraftProtectionFeature</p><p>- 무의미한 단어 삭제 : bankAccountOverdraftProtection</p><p>- 스키마의 이름과 중복되는 접두사 제거 : overdraftProtection</p><p></p><p><strong>사용하기 쉬운 데이터 타입과 포맷 정하기</strong></p><p>- API 는 기본적으로 포터블 데이터 타입(string, number, boolean ... ) 사용</p><p>- 예시</p><p><img src="/wikis/3586311270102040902/files/3646036823351760555" alt="Inline-image-2023-10-10 22.44.14.339.png"></p><p></p><p><strong>바로 사용할 수 있는 데이터 선택하기</strong></p><p>- 명확하지 않은 데이터 사용 X</p><p>- 사용자가 추가적인 작업을 할 필요가 없도록 데이터 제공</p><p>- 데이터를 추가하여 암호같은 데이터 설명</p><p>- ex : "type" : "2" 라는 데이터가 있으면, typeName 이나 typeDesc 등의 데이터를 추가하여 명확히 설명</p><p></p><p><strong>1-2 직관적인 상호작용</strong></p><p></p><p><strong>직관적인 입력 요청하기</strong></p><p>- 명확한 이름 짓기</p><p>- 이해하기 쉬운 데이터 포맷 사용 (frequency/type &gt; weekly, monthly/ immediately, delayed, recurring )</p><p>- 제공하기 쉬운 데이터를 요청</p><p></p><p></p><p><strong>모든 에러에 대한 피드백 식별</strong></p><p>- 규격에 맞지 않는 에러 : 잘못된 데이터 포맷 입력</p><p>- 기능적 에러: 잔액 부족, 송금한도 초과 등의 비지니스 규칙으로 인한 에러</p><p>- 서버 에러 : DB 서버 장애, 구현의 버그로 인한 에러</p><p></p><p>에러에 대한 HTTP 상태 코드 예시</p>
+<!--StartFragment--><h2 id="%EB%AA%A9%EC%B0%A8" data-pm-slice="0 0 []">목차</h2><ol><li><p>직관적인 API 디자인하기</p></li><li><p>예측 가능한 API 디자인하기</p></li><li><p>간결하고 체계적인 API 디자인하기</p></li></ol><p></p><h1 id="1.-%EC%A7%81%EA%B4%80%EC%A0%81%EC%9D%B8-API-%EB%94%94%EC%9E%90%EC%9D%B8%ED%95%98%EA%B8%B0">1. 직관적인 API 디자인하기</h1><p>1-1 직관적인 표현</p><p></p><p><strong>명확한 이름 정하기</strong></p><p>- 약어 피하기</p><p>- 내부 코딩 규칙 노출 피하기</p><p>- 두, 세 단어로 조합하기</p><p>- 예시</p><p>- 금융회사 계좌의 초과 인출 제한 기능을 표현하는 변수 : bkAccOverProtFtActBln</p><p>- 1. 약어 피하기 : bankAccountOverdraftProtectionFeatureActiveBln</p><p>- 2. 내부 코딩 규칙 노출 피하기 : 접미사 제거 bankAccountOverdraftProtectionFeatureActive</p><p>- 3. 2~3 단어로 요약</p><p>- 타입은 사용자가 알고있으므로, 제거 : bankAccountOverdraftProtectionFeature</p><p>- 무의미한 단어 삭제 : bankAccountOverdraftProtection</p><p>- 스키마의 이름과 중복되는 접두사 제거 : overdraftProtection</p><p></p><p><strong>사용하기 쉬운 데이터 타입과 포맷 정하기</strong></p><p>- API 는 기본적으로 포터블 데이터 타입(string, number, boolean ... ) 사용</p><p>- 예시</p><p><img src="/wikis/3586311270102040902/files/3646036823351760555" alt="![image](https://github.com/sealamen/fifa_tools/assets/94943305/da506313-4506-49ac-9702-c3f19dd64c3d)"></p><p></p><p><strong>바로 사용할 수 있는 데이터 선택하기</strong></p><p>- 명확하지 않은 데이터 사용 X</p><p>- 사용자가 추가적인 작업을 할 필요가 없도록 데이터 제공</p><p>- 데이터를 추가하여 암호같은 데이터 설명</p><p>- ex : "type" : "2" 라는 데이터가 있으면, typeName 이나 typeDesc 등의 데이터를 추가하여 명확히 설명</p><p></p><p><strong>1-2 직관적인 상호작용</strong></p><p></p><p><strong>직관적인 입력 요청하기</strong></p><p>- 명확한 이름 짓기</p><p>- 이해하기 쉬운 데이터 포맷 사용 (frequency/type &gt; weekly, monthly/ immediately, delayed, recurring )</p><p>- 제공하기 쉬운 데이터를 요청</p><p></p><p></p><p><strong>모든 에러에 대한 피드백 식별</strong></p><p>- 규격에 맞지 않는 에러 : 잘못된 데이터 포맷 입력</p><p>- 기능적 에러: 잔액 부족, 송금한도 초과 등의 비지니스 규칙으로 인한 에러</p><p>- 서버 에러 : DB 서버 장애, 구현의 버그로 인한 에러</p><p></p><p>에러에 대한 HTTP 상태 코드 예시</p>
 
 
 <html>
 <body>
 <!--StartFragment-->
-유즈 케이스 | 사용 예 | HTTP 상태 코드
--- | -- | --
-잘못된 파라미터 | GET/accounts/123 리퀘스트에 존재하지 않는 계좌에 대해 조회 | 404 Not Found
-필수 속성의 누락 | amount 가 누락됨 | 400 Bad Request
-잘못된 데이터 타입 | "startDate": 1423332060 | 400 Bad Request
-기능적 에러 | 금액이 소비 한도를 초과 | 403 Forbidden
-기능적 에러 | 보내는 계좌에서 받는 계좌로의 이체가 금지됨 | 403 Forbidden
-기능적 에러 | 지난 5분 이내에 동일한 송금이 발생한 전력이 있음 | 409 Conflict
-예견치 못한 서버 에러 | 구현에 버그가 숨겨져 있음 | 500 Internal Server Error
+
+![image](https://github.com/sealamen/fifa_tools/assets/94943305/4dfa939e-9e6a-4c54-a4f4-c85c96d7df49)
+
 
 <!--EndFragment-->
 </body>
